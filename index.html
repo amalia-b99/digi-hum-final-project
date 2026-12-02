@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cliovis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f0; --surface:#ffffff; --ink:#1d2b2a; --muted:#5d6e6c; --accent:#2f5d8a; --line:#cfd8d6;
+  --head:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Literata",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141b1a; --surface:#1d2726; --ink:#e6eceb; --muted:#9fb0ae; --accent:#7fb0e0; --line:#2f3d3b}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.7 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+header{padding:4rem 0 2rem}
+h1{font:700 clamp(2.5rem,8vw,4.5rem)/1.05 var(--head);margin:0 0 .5rem;letter-spacing:-.02em}
+h2{font:600 1.75rem/1.2 var(--head);margin:0 0 1rem}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap;margin-top:1.25rem;font-family:var(--head)}
+section{padding:2.5rem 0;border-top:1px solid var(--line)}
+.text{max-width:40rem}
+.text p{margin:0 0 1em}
+
+/* timeline */
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.frame iframe{display:block;width:100%;height:36rem;border:0}
+
+/* carousel */
+.carousel{position:relative}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:center;margin:0}
+.slide img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--line);border-radius:6px}
+.slide figcaption{padding:.75rem .25rem 0;color:var(--muted);font-style:italic}
+.controls{display:flex;gap:.5rem;margin-top:1rem}
+.controls button{font:600 .95rem var(--head);padding:.5rem 1rem;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:4px;cursor:pointer}
+.controls button:hover{background:var(--accent);color:var(--bg)}
+footer{padding:2rem 0 4rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Cliovis</h1>
+    <!-- WRITING SPOT 1: tagline / intro -->
+    <p class="text">A short line about what this page is. Replace this with your own words.</p>
+    <nav aria-label="Sections">
+      <a href="#timeline">Timeline</a>
+      <a href="#photos">Photos</a>
+      <a href="#notes">Notes</a>
+    </nav>
+  </header>
+
+  <section id="timeline">
+    <h2>Timeline</h2>
+    <!-- WRITING SPOT 2: introduce the timeline -->
+    <div class="text"><p>Write a few sentences that set up the timeline here.</p></div>
+    <div class="frame">
+      <iframe src="timeline/cliovis-timeline.html" title="Cliovis timeline" loading="lazy"></iframe>
+    </div>
+    <!-- WRITING SPOT 3: after the timeline -->
+    <div class="text" style="margin-top:1rem"><p>Optional: a note or source under the timeline.</p></div>
+  </section>
+
+  <section id="photos">
+    <h2>Photos</h2>
+    <!-- WRITING SPOT 4: introduce the photos -->
+    <div class="text"><p>Write a short introduction to the photos here.</p></div>
+
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Photos">
+      <div class="track" id="track" tabindex="0">
+        <!-- To add a photo, copy one <figure> block, change the src and the caption -->
+        <figure class="slide">
+          <img src="images/photo-1.svg" alt="Describe photo 1">
+          <figcaption>Caption for photo 1.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="images/photo-2.svg" alt="Describe photo 2">
+          <figcaption>Caption for photo 2.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="images/photo-3.svg" alt="Describe photo 3">
+          <figcaption>Caption for photo 3.</figcaption>
+        </figure>
+      </div>
+      <div class="controls">
+        <button type="button" id="prev" aria-label="Previous photo">Previous</button>
+        <button type="button" id="next" aria-label="Next photo">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes">
+    <h2>Notes</h2>
+    <!-- WRITING SPOT 5: longer writing -->
+    <div class="text">
+      <p>Use this section for longer writing. Add more paragraphs, or copy the whole section to make another one.</p>
+    </div>
+  </section>
+
+  <footer>
+    <!-- WRITING SPOT 6: footer / credits -->
+    <p>Credits, contact, or a closing line.</p>
+  </footer>
+</div>
+
+<script>
+  const track = document.getElementById('track');
+  const step = dir => track.scrollBy({left: dir * track.clientWidth, behavior: 'smooth'});
+  document.getElementById('prev').onclick = () => step(-1);
+  document.getElementById('next').onclick = () => step(1);
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+</script>
+</body>
+</html>

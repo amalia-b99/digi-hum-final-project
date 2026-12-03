@@ -32,13 +32,10 @@ a{color:var(--blue)}
 .masthead nav a{text-decoration:none;color:var(--ink);padding:.25rem 0;border-bottom:2px solid transparent}
 .masthead nav a:hover{border-color:var(--blue);color:var(--blue)}
 
-/* Hero: byline, abstract as subtitle, image beside it */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:3rem;align-items:start;padding:3rem 0 3.5rem}
-.byline{color:var(--muted);font:500 .95rem/1.5 var(--head);margin:0 0 1.25rem}
-.subtitle{font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.4;max-width:36rem;margin:0}
-.hero-img{margin:0}
-.hero-img img{display:block;width:100%;height:auto;background:var(--line)}
-.hero-img figcaption{padding-top:.5rem;color:var(--muted);font-size:.9rem;line-height:1.5}
+/* Intro: byline + abstract as a normal-size subtitle */
+.intro{padding:1.75rem 0 3rem;max-width:52rem}
+.byline{color:var(--muted);font:500 .95rem/1.5 var(--head);margin:0 0 .75rem}
+.subtitle{margin:0}
 
 main{padding-bottom:4rem}
 section{padding:0 0 3.5rem;scroll-margin-top:2rem}
@@ -59,15 +56,21 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
 .controls button:hover{background:var(--blue);color:var(--bg)}
 .controls span{margin-left:auto;color:var(--muted);font-weight:500}
 
+/* Sources + image side by side */
 .refs{color:var(--muted);font-size:.95rem}
-.refs p{padding-left:1.5rem;text-indent:-1.5rem;margin:0 0 .6em}
+.refs p{padding-left:1.5rem;text-indent:-1.5rem;margin:0 0 .6em;overflow-wrap:anywhere}
+.sources-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:3rem;align-items:start}
+.sources-img{margin:0}
+.sources-img img{display:block;width:100%;height:auto;background:var(--line)}
+.sources-img figcaption{padding-top:.5rem;color:var(--muted);font-size:.9rem;line-height:1.5}
 
 @media (max-width:52rem){
   .wrap{padding:0 1.25rem}
   .masthead{padding:1.25rem 0 1rem}
   .masthead h1{font-size:2.25rem}
-  .hero{grid-template-columns:minmax(0,1fr);gap:2rem;padding:2rem 0 2.5rem}
+  .intro{padding:1.25rem 0 2.5rem}
   .frame iframe{height:30rem}
+  .sources-grid{grid-template-columns:minmax(0,1fr);gap:2rem}
 }
 </style>
 </head>
@@ -83,17 +86,11 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
     </nav>
   </header>
 
-  <section id="abstract" class="hero">
-    <div>
-      <!-- WRITING SPOT 1: your name, course, date -->
-      <p class="byline">Amalia Bordoloi · Digital Humanities Final Project · December 2026</p>
-      <!-- WRITING SPOT 2: abstract / thesis (shown as the subtitle) -->
-      <p class="subtitle">This project is intended to explore how female fashion changed throughout history with influences by key societal events at that time. Trends and fashion may initially just seem superficial, but they can reveal underlying issues of confidence and responsibility.</p>
-    </div>
-    <!-- IMAGE SPOT: lead image next to the subtitle. Change src, alt, and caption -->
-    <figure class="hero-img">
-      <img src="images/women.png" alt="Female fashion trends from 1900-1929.">
-    </figure>
+  <section id="abstract" class="intro">
+    <!-- WRITING SPOT 1: your name, course, date -->
+    <p class="byline">Amalia Bordoloi · Digital Humanities Final Project · December 2026</p>
+    <!-- WRITING SPOT 2: abstract / thesis (shown as the subtitle) -->
+    <p class="subtitle">This project is intended to explore how female fashion changed throughout history with influences by key societal events at that time. Trends and fashion may initially seem superficial, but they can reveal underlying issues of confidence and responsibility.</p>
   </section>
 
   <main>
@@ -117,7 +114,7 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
           <!-- To add one, copy a <figure> block. Change src, alt, the Fig. number, and the caption -->
           <figure class="slide">
             <img src="images/fabrics.png" alt="Common Fabrics Mentioned in Vogue">
-            <figcaption><b>Fig. 1</b><span>Silk had a huge spike near 1920, then dropped slightly before taking on a steady increase. In the top five most common words, "silk" makes its first appearance in the 1928 January 1 edition. Fur maintained a fairly steady increase during the whole time period, which we will explore more in a later graph. Due to the scaling, the other fabrics appear to stay fairly constant.</span></figcaption>
+            <figcaption><b>Fig. 1</b><span>Silk had a significant spike near 1920, then dropped slightly before taking on a steady increase. In the top five most common words, "silk" makes its first appearance in the 1928 January 1 edition. Fur maintained a fairly steady increase during the whole time period, which we will explore more in a later graph. Due to the scaling, the other fabrics appear to stay fairly constant.</span></figcaption>
           </figure>
           <figure class="slide">
             <img src="images/lace.png" alt="Lace">
@@ -150,21 +147,27 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
 
     <section id="sources" class="refs">
       <h2>Sources</h2>
-      <!-- WRITING SPOT 7: works cited -->
-      <div class="text">
-        <p>“At the Liverpool Show.” Commercial Motor, https://archive.commercialmotor.com/article/31st-january-1907/15/at-the-liverpool-show. Accessed 02 Dec. 2026.</p>
-        <p>“The Early Automobilist Fashion Was Made Up of Heavy Coats and Goggles: Photos From 1900-1910.” Rare Historical Photos, 14 Nov. 2025, https://rarehistoricalphotos.com/vintage-automobilist-fashion/.</p>
-        <p>Kennedy, Lesley. “Reproductive Rights in the US: Timeline.” History, 30 June 2025, https://www.history.com/articles/reproductive-rights-timeline.</p>
-        <p>Knispel, Sandra. “Why Did the US Enter World War I?” University of Rochester, 5 April 2017, https://www.rochester.edu/newscenter/looking-back-100-years-u-s-enters-world-war-i-on-april-6-1917/.</p>
-        <p>Pipkin, Yvonne. “1900-1920 Journey Through Time: Women Fight For The Vote.” Medium, 14 Oct. 2025, https://medium.com/@pipkiny/1900s-1920s-journey-through-time-unyielding-spirit-of-empowered-women-756da83e0d1d.</p>
-        <p>Verhovek, Kendall. “The 19th Amendment, Explained.” Brennan Center, 3 Mar. 2025, https://www.brennancenter.org/our-work/research-reports/19th-amendment-explained.</p>
-        <p>Vogue. Vol. 23 no. 1, 07 Jan 1904, https://archive.org/details/sim_vogue_1904-01-07_23_1/mode/2up.</p>
-        <p>Vogue. Vol. 31 no. 1, 02 Jan 1908, https://archive.org/details/sim_vogue_1908-01-02_31_1.</p>
-        <p>Vogue. Vol. 43 no. 1, 01 Jan 1914, https://archive.org/details/sim_vogue_1914-01-01_43_1/mode/2up.</p>
-        <p>Vogue. Vol. 51 no. 1, 01 Jan 1918, https://archive.org/details/sim_vogue_1918-01-01_51_1.</p>
-        <p>Vogue. Vol. 63 no. 1, 01 Jan 1924, https://archive.org/details/sim_vogue_1924-01-01_63_1/mode/2up.</p>
-        <p>Vogue. Vol. 71 no. 1, 01 Jan 1928, https://archive.org/details/sim_vogue_1928-01-01_71_1.</p>
-        <p>https://www.pinterest.com/pin/1900-fashion-trends--563018694681437/</p>
+      <div class="sources-grid">
+        <!-- WRITING SPOT 7: works cited -->
+        <div class="text">
+          <p>“At the Liverpool Show.” Commercial Motor, https://archive.commercialmotor.com/article/31st-january-1907/15/at-the-liverpool-show. Accessed 02 Dec. 2026.</p>
+          <p>“The Early Automobilist Fashion Was Made Up of Heavy Coats and Goggles: Photos From 1900-1910.” Rare Historical Photos, 14 Nov. 2025, https://rarehistoricalphotos.com/vintage-automobilist-fashion/.</p>
+          <p>Kennedy, Lesley. “Reproductive Rights in the US: Timeline.” History, 30 June 2025, https://www.history.com/articles/reproductive-rights-timeline.</p>
+          <p>Knispel, Sandra. “Why Did the US Enter World War I?” University of Rochester, 5 April 2017, https://www.rochester.edu/newscenter/looking-back-100-years-u-s-enters-world-war-i-on-april-6-1917/.</p>
+          <p>Pipkin, Yvonne. “1900-1920 Journey Through Time: Women Fight For The Vote.” Medium, 14 Oct. 2025, https://medium.com/@pipkiny/1900s-1920s-journey-through-time-unyielding-spirit-of-empowered-women-756da83e0d1d.</p>
+          <p>Verhovek, Kendall. “The 19th Amendment, Explained.” Brennan Center, 3 Mar. 2025, https://www.brennancenter.org/our-work/research-reports/19th-amendment-explained.</p>
+          <p>Vogue. Vol. 23 no. 1, 07 Jan 1904, https://archive.org/details/sim_vogue_1904-01-07_23_1/mode/2up.</p>
+          <p>Vogue. Vol. 31 no. 1, 02 Jan 1908, https://archive.org/details/sim_vogue_1908-01-02_31_1.</p>
+          <p>Vogue. Vol. 43 no. 1, 01 Jan 1914, https://archive.org/details/sim_vogue_1914-01-01_43_1/mode/2up.</p>
+          <p>Vogue. Vol. 51 no. 1, 01 Jan 1918, https://archive.org/details/sim_vogue_1918-01-01_51_1.</p>
+          <p>Vogue. Vol. 63 no. 1, 01 Jan 1924, https://archive.org/details/sim_vogue_1924-01-01_63_1/mode/2up.</p>
+          <p>Vogue. Vol. 71 no. 1, 01 Jan 1928, https://archive.org/details/sim_vogue_1928-01-01_71_1.</p>
+          <p>https://www.pinterest.com/pin/1900-fashion-trends--563018694681437/</p>
+        </div>
+        <!-- IMAGE SPOT: moved here from the top. Change src, alt, and caption -->
+        <figure class="sources-img">
+          <img src="images/women.png" alt="Female fashion trends from 1900-1929.">
+        </figure>
       </div>
     </section>
   </main>

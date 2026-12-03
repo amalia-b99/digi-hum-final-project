@@ -6,12 +6,12 @@
 <title>Cliovis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f7f8fa; --ink:#14161c; --muted:#5b6070; --blue:#1f3fbf; --tint:#e6e9f7; --line:#d5d9e4;
-  --head:"Archivo",Arial,sans-serif;
-  --body:"Source Serif 4",Georgia,serif;
+  --head:"Bricolage Grotesque",Arial,sans-serif;
+  --body:"Literata",Georgia,serif;
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#101218; --ink:#eceef5; --muted:#a2a8bb; --blue:#8ea2ff; --tint:#1b2033; --line:#2b3147}
@@ -25,7 +25,7 @@ a{color:var(--blue)}
 
 .page{display:grid;grid-template-columns:15rem minmax(0,1fr);max-width:76rem;margin:0 auto}
 .rail{position:sticky;top:0;align-self:start;height:100vh;padding:3rem 1.5rem 2rem 2rem;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:1.5rem}
-.rail h1{font:900 3.25rem/.9 var(--head);letter-spacing:-.04em;margin:0;color:var(--blue);word-break:break-word}
+.rail h1{font:800 2.75rem/.95 var(--head);letter-spacing:-.03em;margin:0;color:var(--blue);word-break:break-word}
 .rail .byline{color:var(--muted);font-size:.95rem;line-height:1.5;margin:0}
 .rail nav{display:flex;flex-direction:column;gap:.4rem;font:500 1rem var(--head);margin-top:auto}
 .rail nav a{text-decoration:none;color:var(--ink);padding:.25rem 0;border-bottom:1px solid transparent}
@@ -39,6 +39,12 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
 .abstract{border-left:4px solid var(--blue);padding-left:1.25rem;margin-bottom:3.5rem}
 .abstract p{font-size:1.2rem}
 
+/* Abstract + image side by side */
+.abstract-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);gap:2rem;align-items:start}
+.abstract-img{margin:0}
+.abstract-img img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--line)}
+.abstract-img figcaption{padding-top:.5rem;color:var(--muted);font-size:.9rem;line-height:1.5}
+
 .frame{background:var(--tint);padding:.75rem;border-radius:2px}
 .frame iframe{display:block;width:100%;height:38rem;border:0;background:#fff}
 
@@ -46,7 +52,7 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
 .slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
 .slide img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:var(--line)}
 .slide figcaption{display:grid;grid-template-columns:auto 1fr;gap:1rem;padding-top:.75rem;color:var(--muted)}
-.slide figcaption b{font:900 1.25rem/1.2 var(--head);color:var(--blue)}
+.slide figcaption b{font:800 1.25rem/1.2 var(--head);color:var(--blue)}
 .controls{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-family:var(--head)}
 .controls button{font:800 .95rem var(--head);padding:.55rem 1.1rem;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
 .controls button:hover{background:var(--blue);color:var(--bg)}
@@ -62,6 +68,8 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
   .rail nav{flex-direction:row;flex-wrap:wrap;gap:1rem;margin-top:0}
   main{padding:2rem 1.25rem 3rem}
   .frame iframe{height:30rem}
+  .abstract-grid{grid-template-columns:minmax(0,1fr)}
+  .abstract-img img{aspect-ratio:3/2}
 }
 </style>
 </head>
@@ -83,8 +91,15 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
 
   <main>
     <section id="abstract" class="abstract">
-      <!-- WRITING SPOT 2: abstract / thesis -->
-      <div class="text"><p>Write your project’s main argument here in two or three sentences.</p></div>
+      <div class="abstract-grid">
+        <!-- WRITING SPOT 2: abstract / thesis -->
+        <div class="text"><p>Write your project’s main argument here in two or three sentences.</p></div>
+        <!-- IMAGE SPOT: lead image next to the abstract. Change src, alt, and caption -->
+        <figure class="abstract-img">
+          <img src="images/abstract.svg" alt="Describe the lead image">
+          <figcaption>Caption for the lead image. Add title, date, and source.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="timeline">
@@ -106,16 +121,28 @@ h2{font:800 2rem/1.1 var(--head);letter-spacing:-.02em;margin:0 0 1rem}
         <div class="track" id="track" tabindex="0">
           <!-- To add one, copy a <figure> block. Change src, alt, the Fig. number, and the caption -->
           <figure class="slide">
-            <img src="images/photo-1.svg" alt="Describe figure 1">
+            <img src="images/fabrics.png" alt="Describe figure 1">
             <figcaption><b>Fig. 1</b><span>Caption for figure 1. Add title, date, and source.</span></figcaption>
           </figure>
           <figure class="slide">
-            <img src="images/photo-2.svg" alt="Describe figure 2">
+            <img src="images/lace.png" alt="Describe figure 2">
             <figcaption><b>Fig. 2</b><span>Caption for figure 2.</span></figcaption>
           </figure>
           <figure class="slide">
-            <img src="images/photo-3.svg" alt="Describe figure 3">
+            <img src="images/fur.png" alt="Describe figure 3">
             <figcaption><b>Fig. 3</b><span>Caption for figure 3.</span></figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="images/skirtgownfrock.png" alt="Describe figure 4">
+            <figcaption><b>Fig. 4</b><span>Caption for figure 4.</span></figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="images/frock.png" alt="Describe figure 5">
+            <figcaption><b>Fig. 5</b><span>Caption for figure 5.</span></figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="images/chic.png" alt="Describe figure 6">
+            <figcaption><b>Fig. 6</b><span>Caption for figure 6.</span></figcaption>
           </figure>
         </div>
         <div class="controls">
